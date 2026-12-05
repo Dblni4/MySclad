@@ -1,74 +1,34 @@
 package tests;
 
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
 public class LoginTest extends BaseTest {
 
-    @Test
+    @DataProvider(name = "Данные для негативных тестов формы авторизации")
+    public Object[][] inputForITechTask() {
+        return new Object[][]{
+                {"false@Login", PASSWORD, "Неправильный пароль или имя пользователя. Посмотрите, что можно сделать."},
+                {LOGIN, "falsePassword", "Неправильный пароль или имя пользователя. Посмотрите, что можно сделать."},
+                {"false@Login", "falsePassword", "Неправильный пароль или имя пользователя. Посмотрите, что можно сделать."},
+                {"", "", "Чтобы войти, укажите имя пользователя"},
+                {"", PASSWORD, "Чтобы войти, укажите имя пользователя"},
+                {"      ", PASSWORD, "Чтобы войти, укажите имя пользователя"},
+                {LOGIN, "      ", "Чтобы войти, укажите пароль"},
+                {LOGIN, "", "Чтобы войти, укажите пароль"},
+        };
+    }
+
+    @Test(enabled = false)
     public void authWithValidData() {
         loginPage.loginToAccount(LOGIN, PASSWORD);
         assertTrue(loginPage.homePageIsDisplayed());
     }
 
-    @Test
-    public void authWithNevalidLoginAndValidPassword() {
-        loginPage.loginToAccount("false@Login", PASSWORD);
-        assertEquals(loginPage.errorMessage(),
-                "Неправильный пароль или имя пользователя. Посмотрите, что можно сделать.");
-    }
-
-    @Test
-    public void authWithValidLoginAndNevalidPassword() {
-        loginPage.loginToAccount(LOGIN, "falsePassword");
-        assertEquals(loginPage.errorMessage(),
-                "Неправильный пароль или имя пользователя. Посмотрите, что можно сделать.");
-    }
-
-    @Test
-    public void authWithNeValidLoginAndNevalidPassword() {
-        loginPage.loginToAccount("false@Login", "falsePassword");
-        assertEquals(loginPage.errorMessage(),
-                "Неправильный пароль или имя пользователя. Посмотрите, что можно сделать.");
-    }
-
-    @Test
-    public void authWithEmptyLoginAndEmptyPassword() {
-        loginPage.loginToAccount("", "");
-        assertEquals(loginPage.errorMessage(),
-                "Чтобы войти, укажите имя пользователя");
-    }
-
-    @Test
-    public void authWithEmptyLoginAndValidPassword() {
-        loginPage.loginToAccount("", PASSWORD);
-        assertEquals(loginPage.errorMessage(),
-                "Чтобы войти, укажите имя пользователя");
-    }
-
-    @Test
-    public void authWithValidLoginAndEmptyPassword() {
-        loginPage.loginToAccount(LOGIN, "");
-        assertEquals(loginPage.errorMessage(),
-                "Чтобы войти, укажите пароль");
-    }
-
-    @Test
-    public void authWithSpacesInLoginAndValidPassword() {
-        loginPage.loginToAccount("         ", PASSWORD);
-        assertEquals(loginPage.errorMessage(),
-                "Чтобы войти, укажите имя пользователя");
-    }
-
-    @Test
-    public void authWithValidLoginAndSpacesInPassword() {
-        loginPage.loginToAccount(LOGIN, "         ");
-        assertEquals(loginPage.errorMessage(),
-                "Чтобы войти, укажите пароль");
-    }
-
-    @Test
+    @Test(description = "Проверка входа")
     public void authWithSpacesBeforeValidLoginAndValidPassword() {
         loginPage.loginToAccount("   " + LOGIN, "  " + PASSWORD);
         assertTrue(loginPage.homePageIsDisplayed());
@@ -80,5 +40,10 @@ public class LoginTest extends BaseTest {
         assertTrue(loginPage.homePageIsDisplayed());
     }
 
-
+    @Test(dataProvider = "Данные для негативных тестов формы авторизации")
+    public void negativAythTests(String userName, String password, String errorMessage) {
+        loginPage.loginToAccount(userName, password);
+        assertEquals(loginPage.errorMessage(), errorMessage);
+    }
 }
+

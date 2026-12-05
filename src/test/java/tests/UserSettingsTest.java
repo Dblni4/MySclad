@@ -1,9 +1,8 @@
 package tests;
 
-import Models.UserInfo;
-import Models.UserInfoFactory;
+import models.UserInfo;
+import models.UserInfoFactory;
 import org.testng.annotations.Test;
-import pages.LoginPage;
 
 public class UserSettingsTest extends BaseTest {
 

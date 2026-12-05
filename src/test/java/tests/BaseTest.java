@@ -15,7 +15,8 @@ public abstract class BaseTest {
 
     protected WebDriver driver;
     protected final String LOGIN = "fusequw@fexpost.com";
-    protected final String PASSWORD = "Qwerty123";
+    protected final String PASSWORD = System.getProperty("pass");
+
 
     HeaderMenuPage headerMenuPage;
     UserSettingsPage userSettingsPage;

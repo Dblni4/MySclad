@@ -1,6 +1,6 @@
 package pages;
 
-import Models.UserInfo;
+import models.UserInfo;
 import elements.Button;
 import elements.Input;
 import org.openqa.selenium.By;
